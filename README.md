@@ -8,6 +8,8 @@ AssistIQ runs locally with a React frontend, an Express backend, a Python docume
 
 ![AssistIQ Welcome Screen](outputs/welcome.png)
 
+![AssistIQ Dashboard](outputs/dashboard.png)
+
 ## Features
 
 - **Document Library**: Upload PDF, DOCX, PPTX, TXT, MD, PNG, JPG, or WEBP files (up to 25 MB) or paste raw text. Search across titles, summaries, and extracted text; filter by subject; sort by recent activity, date, or title; rename, delete, or retry failed jobs.
