@@ -4,7 +4,9 @@ AssistIQ is a local web application that turns study documents into summaries, t
 
 ## Overview
 
-AssistIQ runs locally with a React frontend, an Express backend, a Python document-extraction script, and an embedded SQLite database. Uploaded PDF, DOCX, PPTX, TXT, MD, and image files are parsed on the backend and sent to the Groq API to generate study materials and answer questions grounded in the extracted text.
+AssistIQ runs locally with a React frontend, an Express backend, a Python document-extraction script, and an embedded SQLite database. It supports PDF, DOCX, PPTX, TXT, MD, and image files. Extracted document content is processed using the Groq API to generate study materials and answer questions grounded in the source text.
+
+The application stores documents and study data locally. An internet connection and a Groq API key are required for AI-powered features.
 
 ![AssistIQ Welcome Screen](outputs/welcome.png)
 
@@ -12,68 +14,82 @@ AssistIQ runs locally with a React frontend, an Express backend, a Python docume
 
 ## Features
 
-- **Document Library**: Upload PDF, DOCX, PPTX, TXT, MD, PNG, JPG, or WEBP files (up to 25 MB) or paste raw text. Search across titles, summaries, and extracted text; filter by subject; sort by recent activity, date, or title; rename, delete, or retry failed jobs.
-- **Document Preview**: View uploaded PDFs and images inline via a modal, or browse extracted page/slide text with zoom, search, and download controls.
-- **Quick Summary**: Short overview, main objective, key findings, takeaways, and key terms.
-- **Detailed Explanation**: Ranked core topics with step-by-step explanations, source page/slide references, grounded examples, and local Mermaid diagram rendering.
-- **Personal Notes**: Topic-linked and searchable notes with debounced autosave in SQLite.
-- **Ask AssistIQ**: Document-aware chat with page/slide citations, Markdown/table/Mermaid rendering, conversation history, and a general assistant drawer on non-document pages.
-- **Flashcards**: Flip cards, SM-2 spaced-repetition scheduling, mastery tracking, subject decks, shuffle mode, due-today queue, custom cards, and CSV / Anki TSV export.
-- **Quiz Engine**: Configurable difficulty (`easy`, `medium`, `hard`) and question count (`5`–`15`), timed or untimed mode, explanations, topic breakdown, retry-incorrect mode, and `localStorage` session recovery.
-- **Study Planner & Focus Mode**: Subjects, exam dates, prioritized tasks, weekly calendar, and a Pomodoro timer with session logs.
-- **Analytics & Bookmarks**: Charts for quiz progression, focus minutes, subject averages, flashcard mastery, and weak topics, plus saved concept bookmarks.
+- **Document Library**: Upload PDF, DOCX, PPTX, TXT, MD, PNG, JPG, or WEBP files (up to 25 MB), or paste raw text. Search documents, filter by subject, sort by activity, date, or title, rename, delete, and retry failed jobs.
+- **Document Preview**: View uploaded PDFs and images in a modal, or browse extracted page and slide text with zoom, search, and download controls.
+- **Quick Summary**: Generate an overview, main objective, key findings, takeaways, and key terms.
+- **Detailed Explanation**: Explore ranked topics with explanations, source page and slide references, examples, and locally rendered Mermaid diagrams.
+- **Personal Notes**: Create searchable, topic-linked notes with automatic saving in SQLite.
+- **Ask AssistIQ**: Ask questions about uploaded documents with page and slide citations, conversation history, Markdown, table and Mermaid rendering, and a general assistant on other pages.
+- **Flashcards**: Review cards, use spaced-repetition scheduling, track mastery, organise subject decks, shuffle cards, review due cards, create custom cards, and export to CSV or Anki TSV.
+- **Quiz Engine**: Generate quizzes with configurable difficulty and question count (5–15), timed or untimed attempts, answer explanations, topic breakdowns, retry-incorrect mode, and session recovery.
+- **Study Planner and Focus Mode**: Organise subjects, exam dates and prioritised tasks. Use a weekly calendar and Pomodoro timer with session logs.
+- **Analytics and Bookmarks**: Track quiz performance, focus time, subject averages, flashcard mastery and weak topics. Save important concepts as bookmarks.
 
 ## Technology Stack
 
 - **Frontend**: React 19, Vite 8, Tailwind CSS v4, React Router v7, Lucide React, Recharts, Mermaid, `date-fns`
 - **Backend**: Node.js, Express 5, Multer, `express-rate-limit`, SQLite3, Groq SDK
-- **Extraction**: Python 3, `PyMuPDF` (`fitz`), `pdfplumber`, `python-docx`, `python-pptx`, `rapidocr-onnxruntime`, `Pillow`
+- **Extraction**: Python 3, `PyMuPDF` (`fitz`), `pdfplumber`, `python-docx`, `python-pptx`, `rapidocr-onnxruntime`, Pillow
 
 ## Project Structure
 
 ```text
 .
 ├── backend/
-│   ├── ai.js                # Groq prompts, noise filtering, chunked map-reduce, retrieval, chat
-│   ├── db.js                # SQLite schema initialization and migrations
-│   ├── extractor.py         # PDF, DOCX, PPTX, image, and OCR text extraction
-│   ├── server.js            # Express REST API, file storage, rate limiting, and SSE/polling jobs
-│   ├── requirements.txt     # Python extraction dependencies
+│   ├── ai.js
+│   ├── db.js
+│   ├── extractor.py
+│   ├── server.js
+│   ├── requirements.txt
 │   └── .env.example
 ├── frontend/
 │   ├── src/
-│   │   ├── components/      # Layout, WelcomeScreen, AskAssistIQ, DocumentPreviewModal, MermaidDiagram
-│   │   ├── context/         # FocusContext (persistent Pomodoro state)
-│   │   ├── lib/             # api.js client and Markdown/PDF/CSV/Anki exporters
-│   │   └── pages/           # Dashboard, Library, Workspace, Flashcards, Quiz, Planner, Focus, Analytics, Bookmarks
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── lib/
+│   │   └── pages/
 │   └── .env.example
-└── outputs/                 # Application screenshots (welcome, dashboard, quiz-engine)
+└── outputs/
+    ├── welcome.png
+    ├── dashboard.png
+    └── quiz-engine.png
 ```
 
 ## Prerequisites
 
-- Node.js 18+
+- Node.js 20.19+ or 22.12+
 - Python 3.9+
-- A Groq API key from https://console.groq.com/keys
+- A Groq API key from [Groq Console](https://console.groq.com/keys)
 
 ## Installation and Setup
 
-1. **Backend dependencies**
-   ```bash
-   cd backend
-   npm install
-   pip install -r requirements.txt
-   ```
+Clone the repository:
 
-2. **Frontend dependencies**
-   ```bash
-   cd frontend
-   npm install
-   ```
+```bash
+git clone https://github.com/UTKARSHK1506/AssistIQ-AI-Study-Assistant.git
+cd AssistIQ-AI-Study-Assistant
+```
+
+### 1. Backend Dependencies
+
+```bash
+cd backend
+npm install
+pip install -r requirements.txt
+```
+
+### 2. Frontend Dependencies
+
+Open a second terminal from the project root:
+
+```bash
+cd frontend
+npm install
+```
 
 ## Environment Variables
 
-Copy `backend/.env.example` to `backend/.env`:
+Copy `backend/.env.example` to `backend/.env` and configure:
 
 ```env
 GROQ_API_KEY=your_groq_api_key_here
@@ -92,20 +108,24 @@ Copy `frontend/.env.example` to `frontend/.env`:
 VITE_API_URL=http://localhost:3000/api
 ```
 
+Keep API keys in the backend environment file. Never expose them through frontend environment variables or commit them to Git.
+
 ## Running the Application
 
-Start the backend server (creates `backend/study_assistant.db` automatically on first run):
+Start the backend from the project root:
 
 ```bash
 cd backend
 node server.js
 ```
 
-Start the frontend development server in a second terminal:
+The backend initialises the SQLite database automatically when it starts for the first time.
+
+Start the frontend in a second terminal:
 
 ```bash
 cd frontend
 npm run dev
 ```
 
-Open `http://localhost:5173` in a browser.
+Open [http://localhost:5173](http://localhost:5173) in your browser.
