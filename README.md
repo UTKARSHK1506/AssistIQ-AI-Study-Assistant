@@ -109,10 +109,3 @@ npm run dev
 ```
 
 Open `http://localhost:5173` in a browser.
-
-## Limitations
-
-- Single-user local application; no user authentication or multi-tenant isolation is implemented.
-- Free-tier Groq keys enforce token-per-minute (8,000 TPM) and daily token/request limits; large multi-hundred-page PDFs use stratified extractive sampling.
-- OCR via `RapidOCR` extracts printed and legible handwritten text, but hand-drawn diagrams, state graphs, and complex mathematical notation are not reliably recognized.
-- Document chat retrieval uses keyword and page/slide matching rather than vector embeddings.
