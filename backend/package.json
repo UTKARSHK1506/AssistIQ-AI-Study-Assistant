@@ -1,9 +1,10 @@
 {
-  "name": "backend",
+  "name": "assistiq-backend",
   "version": "1.0.0",
-  "description": "",
+  "description": "AssistIQ AI-powered academic study assistant backend",
   "main": "index.js",
   "scripts": {
+    "start": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -14,10 +15,10 @@
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "express-rate-limit": "^8.7.6",
     "groq-sdk": "^1.1.2",
     "jsonwebtoken": "^9.0.3",
     "multer": "^2.1.1",
-    "pdf-parse": "^2.4.5",
     "sqlite3": "^6.0.1"
   }
 }

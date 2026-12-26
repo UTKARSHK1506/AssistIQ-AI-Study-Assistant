@@ -1,14 +1,32 @@
+# Dependencies
 node_modules/
+
+# Environment & Secrets
 .env
-.env.local
-.env.development
-.env.test
-.env.production
+.env.*
+!.env.example
+
+# Build & Cache
 dist/
 build/
-.DS_Store
-*.db
-*.sqlite
-*.sqlite3
+.vite/
+.eslintcache
 __pycache__/
 *.pyc
+*.log
+
+# Databases & Backups
+*.db
+*.db-*
+*.bak
+*.bak_*
+*.sqlite
+*.sqlite3
+
+# Uploaded User Documents & Local Storage
+backend/storage/
+backend/uploads/
+
+# OS
+.DS_Store
+Thumbs.db
